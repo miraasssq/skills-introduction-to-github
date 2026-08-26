@@ -1,0 +1,31 @@
+import random
+
+def guessing_game():
+    number = random.randint(0,100)
+    attempts = 0
+    print("I'm thinking of a number between 1 and 100!")
+
+    while True:
+        guess = int(input("Your guess: "))
+        attempts += 1
+         
+        if guess>100 or guess<0:
+            print("guess a number between 0 and 100")
+        if guess <= number - 5 or guess >= number + 5:
+            print("too low")
+
+        elif guess <number - 3 or guess > number +3:
+            print("close one")
+
+            
+        elif guess < number or guess > number : 
+            print("super close one")
+
+
+
+
+        elif guess == number:
+            print(f"🎉 Correct! You got it in {attempts} tries.")
+            break
+
+guessing_game()
